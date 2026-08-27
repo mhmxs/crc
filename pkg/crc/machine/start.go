@@ -896,7 +896,10 @@ func startMicroshift(ctx context.Context, sshRunner *crcssh.Runner, ocConfig oc.
 		return err
 	}
 	if _, _, err := sshRunner.RunPrivileged("Starting microshift service", "systemctl", "start", "microshift"); err != nil {
-		return err
+		time.Sleep(time.Minute)
+		if _, _, err := sshRunner.RunPrivileged("Starting microshift service", "systemctl", "restart", "microshift"); err != nil {
+			return err
+		}
 	}
 	if err := sshRunner.CopyFileFromVM(fmt.Sprintf("/var/lib/microshift/resources/kubeadmin/api%s/kubeconfig", constants.ClusterDomain), constants.KubeconfigFilePath, 0o600); err != nil {
 		return err
