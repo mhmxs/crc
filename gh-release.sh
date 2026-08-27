@@ -7,7 +7,7 @@ currentRepoTag="$(git describe --tags --abbrev=0 --candidates=0 || echo "v0.0.0"
 
 NONINTERACTIVE=${NONINTERACTIVE:-0}
 
-if ! grep -qP "^v\d\.\d+\.\d+$" <<< "$currentRepoTag"; then
+if ! grep -qP '^v\d+\.\d+\.\d+(-[0-9a-zA-Z.-]+)?(\+[0-9a-zA-Z.-]+)?$' <<< "$currentRepoTag"; then
 	echo "Tag $currentRepoTag doesn't follow the expected tag format of v0.0.0" >&2
 	exit 1
 fi
